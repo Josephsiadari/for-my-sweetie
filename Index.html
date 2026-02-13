@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tags untuk Share ke WhatsApp/Media Sosial agar muncul preview cantik -->
+    <title>For my sweetie babyy Hanaa ❤️</title>
+    <meta name="description" content="Ada pesan manis yang menunggumu di dalam sini...">
+    <meta property="og:title" content="For my sweetie babyy Hanaa ❤️">
+    <meta property="og:description" content="Buka amplopnya dan temukan kejutan di dalamnya.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=500">
+    <meta property="og:type" content="website">
+
+    <!-- Import Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-gold: #e5989b;
+            --deep-rose: #b5838d;
+            --soft-pink: #ffb4a2;
+            --cream: #f8edeb;
+            --white: #ffffff;
+            --text-dark: #6d597a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cream);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            background: radial-gradient(circle, #ffffff 0%, #f8edeb 100%);
+        }
+
+        /* Layar Loading Detak Jantung */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--cream);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+
+        .heart-loader {
+            font-size: 50px;
+            animation: beat 1s infinite;
+            color: var(--deep-rose);
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Kelopak Bunga Berguguran */
+        .floating-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            background: var(--soft-pink);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.3;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Konten Utama */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 600px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Amplop dengan Wax Seal */
+        .envelope-box {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            margin-top: 50px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--rose-gold);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 20px 50px rgba(181, 131, 141, 0.3);
+        }
+
+        /* Penutup Amplop Atas */
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 5;
+            border-top: 120px solid #Fffbe7; 
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Badan Amplop Samping & Bawah */
+        .envelope::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-top: 110px solid transparent;
+            border-right: 160px solid #e5989b;
+            border-bottom: 110px solid #e5989b;
+            border-left: 160px solid #e5989b;
+            border-radius: 0 0 15px 15px;
+            z-index: 4;
+        }
+
+        /* Segel Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            background: #9d0208;
+            border-radius: 50%;
+            transform: translate(-50%, -40%);
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffd700;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -100%) scale(0);
+        }
+
+        /* Surat di Dalam */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 300px;
+            height: 180px;
+            background: var(--white);
+            z-index: 2;
+            transition: all 0.8s ease;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .envelope.open .letter {
+            transform: translateY(-160px) scale(1.1);
+            height: 400px;
+            z-index: 6;
+        }
+
+        .letter img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            filter: sepia(10%);
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--deep-rose);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .letter p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Bagian Galeri (Muncul Setelah Dibuka) */
+        #reveal {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            width: 100%;
+            text-align: center;
+            margin-top: 220px;
+        }
+
+        .scrapbook {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            padding-bottom: 50px;
+        }
+
+        /* Polaroid Style */
+        .polaroid {
+            background: white;
+            padding: 10px 10px 35px 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            transform: rotate(var(--r));
+            transition: 0.3s;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0) scale(1.1);
+            z-index: 20;
+        }
+
+        /* Efek Selotip Washi */
+        .polaroid::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 30px;
+            background: rgba(255, 241, 238, 0.4);
+            z-index: 5;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .polaroid span {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .headline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 15px;
+        }
+
+        /* Tombol Musik */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            display: none;
+            font-size: 18px;
+        }
+
+        @media (max-width: 480px) {
+            .envelope-box { transform: scale(0.85); }
+            .scrapbook { grid-template-columns: 1fr; }
+            .headline { font-size: 2.5rem; }
+            .envelope.open .letter { transform: translateY(-160px) scale(1); width: 280px; left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Layar Intro -->
+    <div id="loader">
+        <div class="heart-loader">❤️</div>
+        <p style="margin-top: 20px; font-weight: 300;">adalahh pokoknyaa bubb wkwk</p>
+    </div>
+
+    <!-- Wadah Kelopak -->
+    <div class="floating-container" id="petals"></div>
+
+    <!-- Audio Musik Latar -->
+    <audio id="bgm" loop>
+        <source src="https://image2url.com/r2/default/audio/1771007399134-53989ba3-5e73-46fa-b87b-e7c6fdbf1377.wav" type="audio/mpeg">
+    </audio>
+
+    <button id="musicBtn" class="music-btn" title="Kontrol Musik">🎵</button>
+
+    <div class="main-content">
+        <h1 id="titlePrompt" style="margin-bottom: 20px; font-weight: 300; transition: 1s;">Untuk my sweetie, Hanaa...</h1>
+
+        <!-- Wadah Amplop -->
+        <div class="envelope-box" id="envelopeWrapper">
+            <div class="envelope" id="env">
+                <div class="letter">
+                    <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=500" alt="Foto Kenangan Utama">
+                    <h2>Haii Cantikkk,</h2>
+                    <p>Mungkin kata-kata nggak pernah cukup buat bilang betapa berartinya kamu buat aku.</p>
+                    <p style="margin-top: 15px; font-weight: 700; color: var(--deep-rose);">Happy Valentine's Day, Hanaa! ❤️</p>
+                </div>
+            </div>
+            <div class="wax-seal">H</div>
+        </div>
+
+        <p id="clickHint" style="margin-top: 30px; opacity: 0.7; font-size: 0.9rem; transition: 0.5s;">(Ketuk amplopnya pelan-pelan ya)</p>
+
+        <!-- Bagian yang Akan Terungkap -->
+        <div id="reveal">
+            <h1 class="headline">You are My Everything</h1>
+            <p style="max-width: 400px; margin: 0 auto; color: var(--text-dark);">Timaaci sayangg kamu sudah bikin sebagian hidup aku jauh lebih bermakna dan jauh lebih merasa happy karna kehadiran kamu. sayang sebelumnya I apologize that on Valentine's day, usually people give chocolate to their girlfriends, but I only give this simple greeting to youu. cuman alasan aku bikin ini biar berbeda aja dari kebanyakan orang lain hehe. anw kebanyakan orang" pasti menobatkan hari valentine ini hari kasih sayang ke pasangannya, fuck valentine day, I love youu every dayy hanaa</p>
+
+            <div class="scrapbook">
+                <div class="polaroid" style="--r: -5deg;">
+                    <img src="https://image2url.com/r2/default/images/1771005956355-ec5fb271-60f6-4191-9744-7ffdfe190258.jpeg" alt="Kenangan 1">
+                    <span>ini senyum terindah my sweetie</span>
+                </div>
+                <div class="polaroid" style="--r: 4deg;">
+                    <img src="https://image2url.com/r2/default/images/1771006137973-815ca8e6-1ce1-408e-80a2-ed409f4bc56b.jpeg" alt="Kenangan 2">
+                    <span>i think this the sweet momen </span>
+                </div>
+                <div class="polaroid" style="--r: -3deg;">
+                    <img src="https://image2url.com/r2/default/images/1771006443090-5659cebb-88c2-49ac-9c42-20d5bf240964.jpeg" alt="Kenangan 3">
+                    <span>I lovee woman beside me</span>
+                </div>
+                <div class="polaroid" style="--r: 6deg;">
+                    <img src="https://image2url.com/r2/default/images/1771006472560-907c2c99-db91-455f-a903-5cfac377e221.jpeg" alt="Kenangan 4">
+                    <span>I lovee you every dayy ❤️</span>
+                </div>
+            </div>
+
+            <footer style="margin-top: 50px; font-size: 0.8rem; opacity: 0.6; padding-bottom: 40px;">
+                Dibuat dengan segenap hati Joissh untuk Hanaa gelowww wkwk
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Logika Loading Screen
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                }, 1000);
+            }, 1500);
+        };
+
+        const env = document.getElementById('env');
+        const reveal = document.getElementById('reveal');
+        const bgm = document.getElementById('bgm');
+        const musicBtn = document.getElementById('musicBtn');
+        const clickHint = document.getElementById('clickHint');
+        const titlePrompt = document.getElementById('titlePrompt');
+
+        // Fungsi Buka Amplop
+        document.getElementById('envelopeWrapper').addEventListener('click', function() {
+            if (!env.classList.contains('open')) {
+                env.classList.add('open');
+                clickHint.style.opacity = '0';
+                titlePrompt.style.opacity = '0';
+                
+                // Putar Musik Otomatis
+                bgm.play().then(() => {
+                    musicBtn.style.display = 'flex';
+                }).catch(e => console.log("Musik butuh interaksi tambahan."));
+
+                // Munculkan Isi Scrapbook
+                setTimeout(() => {
+                    reveal.style.display = 'block';
+                    setTimeout(() => {
+                        reveal.style.opacity = '1';
+                        // Scroll otomatis ke bawah
+                        window.scrollTo({
+                            top: reveal.offsetTop - 50,
+                            behavior: 'smooth'
+                        });
+                    }, 100);
+                }, 1000);
+            }
+        });
+
+        // Kontrol Musik (Play/Pause)
+        let playing = true;
+        musicBtn.onclick = (e) => {
+            e.stopPropagation();
+            if(playing) {
+                bgm.pause();
+                musicBtn.innerText = '🔇';
+            } else {
+                bgm.play();
+                musicBtn.innerText = '🎵';
+            }
+            playing = !playing;
+        };
+
+        // Animasi Kelopak Gugur
+        function createPetal() {
+            const container = document.getElementById('petals');
+            if(!container) return;
+            
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            
+            const size = Math.random() * 15 + 10;
+            petal.style.width = size + 'px';
+            petal.style.height = (size * 1.2) + 'px';
+            
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 3 + 5 + 's';
+            
+            container.appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 8000);
+        }
+
+            setInterval(createPetal, 600);
+        </script>
+    </body>
+    </html>
